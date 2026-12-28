@@ -1,0 +1,120 @@
+{
+  "fixture_type": "curated synthetic development cases, not independent validation",
+  "cases": 53,
+  "runs": 371,
+  "expected_outcome_counts": {
+    "manual_review": 11,
+    "ready_for_demo_queue": 9,
+    "reject_invalid": 29,
+    "unsupported": 4
+  },
+  "comparison_header_only_routing_accuracy": 0.2453,
+  "per_mode": {
+    "baseline": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 0,
+      "fallback_steps": 0,
+      "proposal_steps": 0,
+      "max_steps": 4
+    },
+    "mock": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 0,
+      "fallback_steps": 0,
+      "proposal_steps": 212,
+      "max_steps": 4
+    },
+    "wrong_stage": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 53,
+      "fallback_steps": 212,
+      "proposal_steps": 212,
+      "max_steps": 4
+    },
+    "unknown_tool": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 53,
+      "fallback_steps": 212,
+      "proposal_steps": 212,
+      "max_steps": 4
+    },
+    "extra_argument": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 53,
+      "fallback_steps": 212,
+      "proposal_steps": 212,
+      "max_steps": 4
+    },
+    "wrong_document": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 53,
+      "fallback_steps": 212,
+      "proposal_steps": 212,
+      "max_steps": 4
+    },
+    "adapter_error": {
+      "documents": 53,
+      "classification_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "unexpected_ready_count": 0,
+      "documents_with_fallback": 53,
+      "fallback_steps": 212,
+      "proposal_steps": 212,
+      "max_steps": 4
+    }
+  },
+  "baseline_confusion_matrix": {
+    "labels": [
+      "ready_for_demo_queue",
+      "manual_review",
+      "reject_invalid",
+      "unsupported"
+    ],
+    "matrix": [
+      [
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        29,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "step_bound": 4,
+  "failures": []
+}

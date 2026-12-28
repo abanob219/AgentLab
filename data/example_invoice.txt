@@ -1,0 +1,7 @@
+INVOICE
+invoice_id: INV-0123
+vendor: ORCHID-CO
+amount: 1450.00
+currency: USD
+date: 2026-08-04
+notes: Fictional example. Amount above policy review threshold.

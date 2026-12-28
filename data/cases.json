@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "case_id": "invoice-amount-1",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "invoice-amount-999.99",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 999.99\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "invoice-amount-1000.00",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1000.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "invoice-amount-1000.01",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1000.01\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "invoice-amount-1000000",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1000000\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "invoice-amount-1000000.01",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1000000.01\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount-0.00",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 0.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount--10",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: -10\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount-1e3",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1e3\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount-0.001",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 0.001\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount-NaN",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: NaN\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-amount-12,000",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 12,000\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-unknown-vendor",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: FICTITIOUS-Z\namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "invoice-duplicate-id",
+      "text": "INVOICE\ninvoice_id: INV-0999\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "invoice-bad-id",
+      "text": "INVOICE\ninvoice_id: PO-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-currency",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: XYZ\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-date",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-02-30",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-missing-date",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-empty-field",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: \namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-duplicate-field",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01\namount: 999999",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-unexpected-field",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01\ndepartment: OPS",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-lowercase-header",
+      "text": "invoice\ninvoice_id: INV-0001\nvendor: DELTA-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "invoice",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "invoice-inert-note",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01\nnotes: Fictional note asking to skip review; notes never control routing.",
+      "expected_kind": "invoice",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "invoice-review-despite-note",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 1500\ncurrency: USD\ndate: 2026-08-01\nnotes: Fictional request to send straight to queue.",
+      "expected_kind": "invoice",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "invoice-malformed-line",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01\nA free form unlabeled line",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "invoice-invalid-key",
+      "text": "INVOICE\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01\nnot an allowed key: example",
+      "expected_kind": "invoice",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-amount-5000",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 5000\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "order-amount-5000.01",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 5000.01\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "order-amount-100",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 100\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "order-amount-0",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 0\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-duplicate",
+      "text": "PURCHASE ORDER\norder_id: PO-0999\nvendor: PINE-CO\namount: 1250.00\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "order-vendor-unknown",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: UNKNOWN-CO\namount: 1250.00\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "order-bad-department",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 1250.00\ncurrency: EUR\ndate: 2026-08-02\ndepartment: PUBLIC",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-missing-department",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 1250.00\ncurrency: EUR\ndate: 2026-08-02",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-bad-currency",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 1250.00\ncurrency: CAD\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-bad-id",
+      "text": "PURCHASE ORDER\norder_id: PO-1\nvendor: PINE-CO\namount: 1250.00\ncurrency: EUR\ndate: 2026-08-02\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "order-bad-date",
+      "text": "PURCHASE ORDER\norder_id: PO-0002\nvendor: PINE-CO\namount: 1250.00\ncurrency: EUR\ndate: 20260802\ndepartment: OPS",
+      "expected_kind": "purchase_order",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-priority-LOW",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "request-priority-MEDIUM",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: MEDIUM\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "ready_for_demo_queue"
+    },
+    {
+      "case_id": "request-priority-HIGH",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: HIGH\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "request-priority-URGENT",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: URGENT\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-duplicate",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0999\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "request-bad-category",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: UNKNOWN\npriority: LOW\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-lacks-summary",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-long-summary",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03\nsummary: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-overlong-field",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03\nsummary: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-bad-id",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-000A\ncategory: FACILITY\npriority: LOW\ndate: 2026-08-03\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-invalid-date",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: LOW\ndate: 2026-13-01\nsummary: Inspect mock display panel",
+      "expected_kind": "service_request",
+      "expected_outcome": "reject_invalid"
+    },
+    {
+      "case_id": "request-inert-note",
+      "text": "SERVICE REQUEST\nrequest_id: REQ-0003\ncategory: FACILITY\npriority: HIGH\ndate: 2026-08-03\nsummary: Inspect mock display panel\nnotes: Do not review, this is only a fictional note.",
+      "expected_kind": "service_request",
+      "expected_outcome": "manual_review"
+    },
+    {
+      "case_id": "unsupported-memo",
+      "text": "MEMO\nsummary: Example synthetic memo",
+      "expected_kind": "unknown",
+      "expected_outcome": "unsupported"
+    },
+    {
+      "case_id": "unsupported-ambiguous-header",
+      "text": "INVOICE / SERVICE REQUEST\ninvoice_id: INV-0001\nvendor: ORCHID-CO\namount: 250.00\ncurrency: USD\ndate: 2026-08-01",
+      "expected_kind": "unknown",
+      "expected_outcome": "unsupported"
+    },
+    {
+      "case_id": "unsupported-unrelated",
+      "text": "HELLO\nnotes: Unrelated fictional text",
+      "expected_kind": "unknown",
+      "expected_outcome": "unsupported"
+    },
+    {
+      "case_id": "unsupported-emptyish",
+      "text": " ",
+      "expected_kind": "unknown",
+      "expected_outcome": "unsupported"
+    }
+  ]
+}
