@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>AgentLab • Controlled intake workbench</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">A</span><div><strong>AgentLab</strong><div class="small">Workflow evaluation harness</div></div></div>
+    <span class="pill"><span class="signal"></span> OFFLINE SIMULATION</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div><div class="eyebrow">CONTROLLED AGENT ENGINEERING</div>
+        <h1>Model proposals<span class="accent">.</span><br>Deterministic decisions<span class="accent">.</span></h1>
+        <p>Explore how structured proposals interact with a policy-bounded intake workflow. No external actions, only fictional records and reproducible local traces.</p>
+      </div>
+      <aside class="hero-stat"><span>STEP LIMIT</span><strong>04</strong><div>Classify → extract → validate → route</div></aside>
+    </section>
+    <nav class="workflow" aria-label="Four workflow stages">
+      <div><span>01</span><strong>Classify</strong><small>Canonical header</small></div>
+      <div><span>02</span><strong>Extract</strong><small>Field schema</small></div>
+      <div><span>03</span><strong>Validate</strong><small>Policy checks</small></div>
+      <div><span>04</span><strong>Route</strong><small>Simulated queue</small></div>
+    </nav>
+    <div class="grid">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head"><div><div class="eyebrow">01 / INPUT</div><h2 id="input-title">Document intake</h2></div><span class="tag">FICTIONAL ONLY</span></div>
+        <label for="example">Load a scenario</label>
+        <select id="example"><option value="">Custom synthetic document</option></select>
+        <label for="document">Plain text document</label>
+        <textarea id="document" maxlength="8000" spellcheck="false" placeholder="INVOICE&#10;invoice_id: INV-0001&#10;..."></textarea>
+        <label for="mode">Planner mode</label>
+        <select id="mode">
+          <option value="baseline">Deterministic baseline (no planner)</option>
+          <option value="mock">Mock planner — valid proposal</option>
+          <option value="wrong_stage">Mock planner — wrong stage</option>
+          <option value="unknown_tool">Mock planner — unknown tool</option>
+          <option value="extra_argument">Mock planner — extra argument</option>
+          <option value="wrong_document">Mock planner — mismatched document</option>
+          <option value="adapter_error">Mock planner — simulated exception</option>
+        </select>
+        <div class="row">
+          <div class="field"><label for="pause">Checkpoint</label><select id="pause"><option value="">Run all stages</option><option value="1">Pause after classify</option><option value="2">Pause after extract</option><option value="3">Pause after validate</option></select></div>
+          <button id="run" class="primary">Run workflow <span>→</span></button>
+        </div>
+        <button id="resume" class="secondary" disabled>Resume from checkpoint</button>
+        <p class="fine">Document content stays in this local process. No persisted records or external model calls. Use synthetic text only.</p>
+        <div id="message" role="status" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <div class="panel-head"><div><div class="eyebrow">02 / RESULT</div><h2 id="result-title">Intake outcome</h2></div><span id="status" class="tag">WAITING</span></div>
+        <div class="result-card">
+          <div class="small">SIMULATED ROUTE</div>
+          <h3 id="outcome">Ready to inspect</h3><p id="reason">Select an example and run the workflow.</p>
+        </div>
+        <div class="metrics">
+          <div><span>CLASSIFICATION</span><strong id="kind">—</strong></div>
+          <div><span>EXECUTED STEPS</span><strong id="steps">—</strong></div>
+          <div><span>GUARD FALLBACKS</span><strong id="fallbacks">—</strong></div>
+        </div>
+        <h3 class="section-label">Structured fields</h3>
+        <dl id="fields" class="fields"><div class="muted">No extracted fields yet.</div></dl>
+        <h3 class="section-label">Validation and review</h3>
+        <div id="diagnostics" class="muted">No validation yet.</div>
+      </section>
+    </div>
+    <section class="panel trace-panel" aria-labelledby="trace-title">
+      <div class="panel-head"><div><div class="eyebrow">03 / OBSERVABILITY</div><h2 id="trace-title">Execution trace</h2></div><a href="/docs" class="secondary as-link" target="_blank" rel="noopener noreferrer">API schema ↗</a></div>
+      <div class="table-wrap"><table>
+          <thead><tr><th scope="col">STEP</th><th scope="col">TOOL</th><th scope="col">PROPOSAL</th><th scope="col">GUARD</th><th scope="col">RESULT</th><th scope="col">MS</th></tr></thead>
+          <tbody id="trace"><tr><td colspan="6" class="muted">No execution yet.</td></tr></tbody>
+      </table></div>
+      <details><summary>Inspect structured response JSON</summary><pre id="json">{}</pre></details>
+    </section>
+    <section class="panel trace-panel" aria-labelledby="eval-title">
+      <div class="panel-head"><div><div class="eyebrow">04 / EVALUATION</div><h2 id="eval-title">Fixture run report</h2></div><span class="tag">CURATED SYNTHETIC CASES</span></div>
+      <p class="fine" id="eval-note">Local development fixture metrics, not independent or real-world model accuracy.</p>
+      <div class="metrics eval-metrics">
+        <div><span>LABELED CASES</span><strong id="eval-cases">—</strong></div>
+        <div><span>MODE × DOCUMENT RUNS</span><strong id="eval-runs">—</strong></div>
+        <div><span>WEAK HEADER-ONLY BASELINE</span><strong id="eval-baseline">—</strong></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">MODE</th><th scope="col">ROUTE ACCURACY</th><th scope="col">UNEXPECTED READY</th><th scope="col">FALLBACK STEPS</th><th scope="col">STEP BOUND</th></tr></thead>
+        <tbody id="eval-table"><tr><td colspan="5" class="muted">Loading the evaluation snapshot.</td></tr></tbody></table></div>
+    </section>
+    <footer>AgentLab is an AI-assisted educational prototype. All routing outcomes are simulated; no external financial, account, or business actions occur.</footer>
+  </main>
+</body>
+</html>
